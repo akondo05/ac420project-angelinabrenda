@@ -89,8 +89,7 @@ else:
              help="Share of peers with a lower M-score than this company")
     st.caption(f"{flag_rate:.0f}% of peers in this group exceed the {THRESHOLD} threshold "
                "— a high rate suggests the threshold is less reliable for this group.")
-
-    fig = px.histogram(group, x="mscore", nbins=30, title=f"M-scores of peers ({basis}: {val})")
+           fig = px.histogram(group, x="mscore", nbins=30, range_x=[-6, 3], title=f"M-scores of peers ({basis}: {val})")
     fig.add_vline(x=r["mscore"], line_color="red", annotation_text=r["ticker"])
     fig.add_vline(x=THRESHOLD, line_dash="dash", annotation_text="threshold")
     st.plotly_chart(fig, use_container_width=True)
