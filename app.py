@@ -47,15 +47,39 @@ with tab_intro:
     st.markdown(f"""
 The **Beneish M-Score** (Beneish, 1999) combines eight financial ratios into a single score that
 estimates the likelihood a company has manipulated its earnings. Scores above **{THRESHOLD}**
-flag a company as a possible manipulator.
+flag a company as a possible manipulator. It's widely used as a first screen by auditors,
+analysts and investors, but on its own it has some well-known weaknesses.
+""")
+    st.subheader("Where the M-Score falls short")
+    st.markdown("""
+**False positives.** Fraud is rare, so even a fairly accurate model flags far more honest
+companies than actual manipulators. A flag is a reason to look closer, not evidence of fraud.
 
-This app calculates the M-Score live for any ticker using its latest two annual statements from
-Yahoo Finance, then compares it with {len(peers)} pre-computed S&P 1500 companies (large, mid
-and small caps from the S&P 500, MidCap 400 and SmallCap 600, excluding financials) grouped by industry, size and age. The goal is to see whether the M-Score is
-relevant and reliable across different types of companies.
+**Bias against growth.** Sales growth (SGI) carries one of the largest weights in the formula, so
+fast-growing companies are pushed toward the threshold simply for growing. Mergers and
+restructurings can create the same ratio patterns without any manipulation.
+
+**Industry differences.** Receivables, margins, accruals and asset mix differ widely across
+industries, so a score that is normal for one industry can look suspicious in another.
+
+**One fixed cutoff.** The −1.78 threshold was estimated from a 1982–1992 sample and is applied the
+same way to every company, regardless of its industry, size or stage of life.
+""")
+    st.subheader("How this app addresses it")
+    st.markdown(f"""
+Instead of judging a score only against one cutoff, the app shows how it compares with similar
+companies. It calculates the M-Score live for any ticker from its latest two annual statements on
+Yahoo Finance, then benchmarks it against {len(peers)} pre-computed S&P 1500 companies (large, mid
+and small caps from the S&P 500, MidCap 400 and SmallCap 600, excluding financials) grouped by
+**industry**, **size** and **age**.
+
+For each peer group you see the median score, the company's percentile, and the share of peers
+above the threshold. A flagged company whose peers are also often flagged (such as a young,
+fast-growing firm) is likely a false positive driven by its profile. A company that scores well
+above its own peers is a stronger signal worth investigating.
 
 **How to use it:** enter a ticker in the *Company dashboard* tab, compare it with similar companies
-in *Peer comparison*, and see every company in the peer set in *All peers*.
+in *Peer comparison*, and see where flags cluster across every company in *All peers*.
 """)
     st.subheader("The eight indices")
     st.dataframe(pd.DataFrame({
