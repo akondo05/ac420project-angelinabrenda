@@ -50,8 +50,8 @@ estimates the likelihood a company has manipulated its earnings. Scores above **
 flag a company as a possible manipulator.
 
 This app calculates the M-Score live for any ticker using its latest two annual statements from
-Yahoo Finance, then compares it with {len(peers)} pre-computed S&P 500 companies (excluding
-financials) grouped by industry, size and age. The goal is to see whether the M-Score is
+Yahoo Finance, then compares it with {len(peers)} pre-computed S&P 1500 companies (large, mid
+and small caps from the S&P 500, MidCap 400 and SmallCap 600, excluding financials) grouped by industry, size and age. The goal is to see whether the M-Score is
 relevant and reliable across different types of companies.
 
 **How to use it:** enter a ticker in the *Company dashboard* tab, compare it with similar companies
@@ -120,6 +120,11 @@ with tab_peers:
                     "Size": ("size", r["size"]),
                     "Age": ("age_group", r["age_group"])}[basis]
         group = peers[(peers[col] == val) & (peers["ticker"] != r["ticker"])]
+        if basis == "Industry" and len(group) < 5 and r["sector"]:
+            st.info(f"Only {len(group)} peers in '{val}', so comparing against the wider "
+                    f"'{r['sector']}' sector instead.")
+            val = r["sector"]
+            group = peers[(peers["sector"] == val) & (peers["ticker"] != r["ticker"])]
 
         if len(group) < 5:
             st.warning(f"Only {len(group)} peers found for '{val}'. Try another basis.")
